@@ -1,0 +1,238 @@
+{
+  "task_id": "R14-T046",
+  "timestamp_utc": "2026-11-28T20:52:14.533481+00:00",
+  "tool_versions": {
+    "python3": "Python 3.12.3",
+    "zsh": "zsh 5.9 (x86_64-ubuntu-linux-gnu)",
+    "git": "git version 2.56.1",
+    "git_branch": "R14-T046",
+    "git_head": "abfce729",
+    "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39"
+  },
+  "summary": {
+    "total": 7,
+    "success_category": 5,
+    "edge_category": 2,
+    "passed": 7,
+    "failed": 0,
+    "coverage_ok": true
+  },
+  "passed": true,
+  "cases": [
+    {
+      "name": "native_syntax_npm_plugin",
+      "category": "success",
+      "input": {
+        "cmd": [
+          "zsh",
+          "-n",
+          "plugins/npm/npm.plugin.zsh"
+        ]
+      },
+      "expected": {
+        "returncode": 0
+      },
+      "actual": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "passed": true
+    },
+    {
+      "name": "native_syntax_npm_fixture",
+      "category": "success",
+      "input": {
+        "cmd": [
+          "zsh",
+          "-n",
+          "plugins/npm/npm.test.zsh"
+        ]
+      },
+      "expected": {
+        "returncode": 0
+      },
+      "actual": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "passed": true
+    },
+    {
+      "name": "zsh_fixture_suite",
+      "category": "success",
+      "input": {
+        "cmd": [
+          "zsh",
+          "plugins/npm/npm.test.zsh"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "contains": "ALL NPM FIXTURE TESTS PASSED"
+      },
+      "actual": {
+        "returncode": 0,
+        "stdout": "PASS: npmg alias expansion\nPASS: npmS alias expansion\nPASS: npmD alias expansion\nPASS: _comps[npm] binding\nPASS: stale npm_completion removed\nPASS: toggle install -> uninstall\nPASS: toggle uninstall -> install\nPASS: toggle i -> uninstall\nPASS: toggle un -> install\nPASS: toggle fallback -> npm install\nPASS: quoted argv preservation for npmg, npmS, npmD\nPASS: missing npm skips _npm_completion\nPASS: missing npm npmg exits 127\nALL NPM FIXTURE TESTS PASSED",
+        "stderr": "compdump:138: command not found: mv\ncompdump:138: command not found: mv"
+      },
+      "passed": true
+    },
+    {
+      "name": "entry_points_argv_quoting_and_completion",
+      "category": "success",
+      "input": {
+        "commands": [
+          "npmg \"my cli tool\" --tag \"next release\"",
+          "npmS \"@scope/my pkg\"",
+          "npmD \"eslint plugin\" --save-exact"
+        ],
+        "npm_stubbed": true
+      },
+      "expected": {
+        "returncode": 0,
+        "argv_calls": [
+          [
+            "i",
+            "-g",
+            "my cli tool",
+            "--tag",
+            "next release"
+          ],
+          [
+            "i",
+            "-S",
+            "@scope/my pkg"
+          ],
+          [
+            "i",
+            "-D",
+            "eslint plugin",
+            "--save-exact"
+          ]
+        ],
+        "comp_binding": "_npm_completion",
+        "stale_npm_completion_exists": false
+      },
+      "actual": {
+        "returncode": 0,
+        "argv_calls": [
+          [
+            "i",
+            "-g",
+            "my cli tool",
+            "--tag",
+            "next release"
+          ],
+          [
+            "i",
+            "-S",
+            "@scope/my pkg"
+          ],
+          [
+            "i",
+            "-D",
+            "eslint plugin",
+            "--save-exact"
+          ]
+        ],
+        "stdout": "COMP_BINDING=_npm_completion",
+        "stderr": "compdump:138: command not found: mv"
+      },
+      "before_state": {
+        "stale_npm_completion_exists": true
+      },
+      "after_state": {
+        "stale_npm_completion_exists": false
+      },
+      "passed": true
+    },
+    {
+      "name": "characterization_npm_toggle_install_uninstall",
+      "category": "success",
+      "input": {
+        "buffers": [
+          "npm install lodash",
+          "npm uninstall lodash",
+          "npm i lodash",
+          "npm un lodash",
+          "echo hello"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "transitions": [
+          "T1=npm uninstall lodash|2",
+          "T2=npm install lodash|2",
+          "T3=npm uninstall lodash|8",
+          "T4=npm install lodash|5",
+          "T5=npm install|11"
+        ]
+      },
+      "actual": {
+        "returncode": 0,
+        "transitions": [
+          "T1=npm uninstall lodash|2",
+          "T2=npm install lodash|2",
+          "T3=npm uninstall lodash|8",
+          "T4=npm install lodash|5",
+          "T5=npm install|11"
+        ],
+        "stderr": "/workspaces/ohmyzsh/plugins/npm/npm.plugin.zsh:14: command not found: compdef"
+      },
+      "passed": true
+    },
+    {
+      "name": "missing_npm_dependency_branch",
+      "category": "edge",
+      "input": {
+        "command": "npmg \"lodash\"",
+        "npm_on_path": false
+      },
+      "expected": {
+        "shell_returncode": 0,
+        "source_ok": true,
+        "fn_npm_completion_defined": false,
+        "comp_binding_not_plugin": true,
+        "npmg_exit_status": 127
+      },
+      "actual": {
+        "shell_returncode": 0,
+        "stdout": "SOURCE_OK=1\nFN_NPM_COMP=0\nCOMP_BINDING=_npm\nNPMG_EXIT=127",
+        "stderr": "compdump:138: command not found: mv\n/tmp/r14_t046_n78wcjyi/zdot_miss/.zshrc:9: command not found: npm"
+      },
+      "before_state": {
+        "work_dir_entries": []
+      },
+      "after_state": {
+        "work_dir_entries": []
+      },
+      "passed": true
+    },
+    {
+      "name": "user_config_isolation",
+      "category": "edge",
+      "input": {
+        "checked_path": "/home/vscode/.zshrc"
+      },
+      "expected": {
+        "unchanged": true
+      },
+      "actual": {
+        "unchanged": true
+      },
+      "before_state": {
+        "path": "/home/vscode/.zshrc",
+        "exists": true,
+        "size": 95,
+        "mtime_ns": 1795893748275786495
+      },
+      "after_state": {
+        "path": "/home/vscode/.zshrc",
+        "exists": true,
+        "size": 95,
+        "mtime_ns": 1795893748275786495
+      },
+      "passed": true
+    }
+  ]
+}

@@ -10,6 +10,7 @@
                  2>/dev/null)
     IFS=$si
   }
+
   compdef _npm_completion npm
 }
 
@@ -78,30 +79,20 @@ alias npmrb="npm run build"
 
 npm_toggle_install_uninstall() {
   # Look up to the previous 2 history commands
-  local line
+  local line from to cursor_delta
   for line in "$BUFFER" \
     "${history[$((HISTCMD-1))]}" \
     "${history[$((HISTCMD-2))]}"
   do
     case "$line" in
-      "npm uninstall"*)
-        BUFFER="${line/npm uninstall/npm install}"
-        (( CURSOR = CURSOR + 2 )) # uninstall -> install: 2 chars removed
-        ;;
-      "npm install"*)
-        BUFFER="${line/npm install/npm uninstall}"
-        (( CURSOR = CURSOR + 2 )) # install -> uninstall: 2 chars added
-        ;;
-      "npm un "*)
-        BUFFER="${line/npm un/npm install}"
-        (( CURSOR = CURSOR + 5 )) # un -> install: 5 chars added
-        ;;
-      "npm i "*)
-        BUFFER="${line/npm i/npm uninstall}"
-        (( CURSOR = CURSOR + 8 )) # i -> uninstall: 8 chars added
-        ;;
+      "npm uninstall"*) from="npm uninstall" to="npm install"   cursor_delta=2 ;;
+      "npm install"*)   from="npm install"   to="npm uninstall" cursor_delta=2 ;;
+      "npm un "*)       from="npm un"        to="npm install"   cursor_delta=5 ;;
+      "npm i "*)        from="npm i"         to="npm uninstall" cursor_delta=8 ;;
       *) continue ;;
     esac
+    BUFFER="${line/$from/$to}"
+    (( CURSOR += cursor_delta ))
     return 0
   done
 
