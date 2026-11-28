@@ -1,0 +1,254 @@
+{
+  "task_id": "R14-T047",
+  "timestamp_utc": "2026-11-28T21:02:38.354463+00:00",
+  "tool_versions": {
+    "python3": "Python 3.12.3",
+    "zsh": "zsh 5.9 (x86_64-ubuntu-linux-gnu)",
+    "git": "git version 2.56.1",
+    "git_branch": "R14-T047",
+    "git_head": "abfce729",
+    "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39"
+  },
+  "summary": {
+    "total": 7,
+    "success_category": 5,
+    "edge_category": 2,
+    "passed": 7,
+    "failed": 0,
+    "coverage_ok": true
+  },
+  "passed": true,
+  "cases": [
+    {
+      "name": "native_syntax_conda_plugin",
+      "category": "success",
+      "input": {
+        "cmd": [
+          "zsh",
+          "-n",
+          "plugins/conda/conda.plugin.zsh"
+        ]
+      },
+      "expected": {
+        "returncode": 0
+      },
+      "actual": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "passed": true
+    },
+    {
+      "name": "native_syntax_conda_fixture",
+      "category": "success",
+      "input": {
+        "cmd": [
+          "zsh",
+          "-n",
+          "plugins/conda/conda.test.zsh"
+        ]
+      },
+      "expected": {
+        "returncode": 0
+      },
+      "actual": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "passed": true
+    },
+    {
+      "name": "zsh_fixture_suite",
+      "category": "success",
+      "input": {
+        "cmd": [
+          "zsh",
+          "plugins/conda/conda.test.zsh"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "contains": "ALL CONDA FIXTURE TESTS PASSED"
+      },
+      "actual": {
+        "returncode": 0,
+        "stdout": "PASS: README contains executable usage example commands\nPASS: cna alias expansion\nPASS: cnab alias expansion\nPASS: cncf alias expansion\nPASS: README usage example state transitions verified\nPASS: quoted argv preservation for cncf, cna, cnab\nPASS: missing conda still loads cna alias\nPASS: missing conda cna exits 127\nALL CONDA FIXTURE TESTS PASSED",
+        "stderr": "compdump:138: command not found: mv"
+      },
+      "passed": true
+    },
+    {
+      "name": "readme_usage_example_present",
+      "category": "success",
+      "input": {
+        "file": "plugins/conda/README.md",
+        "expected_commands": [
+          "cncf \"environment.yml\"",
+          "cna \"ml-lab\"",
+          "cnab"
+        ]
+      },
+      "expected": {
+        "present_commands": [
+          "cncf \"environment.yml\"",
+          "cna \"ml-lab\"",
+          "cnab"
+        ]
+      },
+      "actual": {
+        "present_commands": [
+          "cncf \"environment.yml\"",
+          "cna \"ml-lab\"",
+          "cnab"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "executable_readme_example_and_quoting",
+      "category": "success",
+      "input": {
+        "commands": [
+          "cncf \"environment.yml\"",
+          "cna \"ml-lab\"",
+          "cnab",
+          "cncf \"my configs/env prod.yml\"",
+          "cna \"my data env\""
+        ],
+        "conda_stubbed": true
+      },
+      "expected": {
+        "returncode": 0,
+        "argv_calls": [
+          [
+            "env",
+            "create",
+            "-f",
+            "environment.yml"
+          ],
+          [
+            "activate",
+            "ml-lab"
+          ],
+          [
+            "activate",
+            "base"
+          ],
+          [
+            "env",
+            "create",
+            "-f",
+            "my configs/env prod.yml"
+          ],
+          [
+            "activate",
+            "my data env"
+          ]
+        ],
+        "state_transitions": [
+          "CREATED:environment.yml",
+          "ACTIVE:ml-lab",
+          "ACTIVE:base",
+          "CREATED:my configs/env prod.yml",
+          "ACTIVE:my data env"
+        ]
+      },
+      "actual": {
+        "returncode": 0,
+        "argv_calls": [
+          [
+            "env",
+            "create",
+            "-f",
+            "environment.yml"
+          ],
+          [
+            "activate",
+            "ml-lab"
+          ],
+          [
+            "activate",
+            "base"
+          ],
+          [
+            "env",
+            "create",
+            "-f",
+            "my configs/env prod.yml"
+          ],
+          [
+            "activate",
+            "my data env"
+          ]
+        ],
+        "stdout": "Created environment from environment.yml\nActivated environment ml-lab\nActivated environment base\nCreated environment from my configs/env prod.yml\nActivated environment my data env",
+        "stderr": ""
+      },
+      "before_state": {
+        "state_file_exists": false
+      },
+      "after_state": {
+        "state_file_exists": true,
+        "state_transitions": [
+          "CREATED:environment.yml",
+          "ACTIVE:ml-lab",
+          "ACTIVE:base",
+          "CREATED:my configs/env prod.yml",
+          "ACTIVE:my data env"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "missing_conda_dependency_branch",
+      "category": "edge",
+      "input": {
+        "command": "cna \"ml-lab\"",
+        "conda_on_path": false
+      },
+      "expected": {
+        "shell_returncode": 0,
+        "source_ok": true,
+        "cna_exit_status": 127
+      },
+      "actual": {
+        "shell_returncode": 0,
+        "stdout": "SOURCE_OK=1\nCNA_EXIT=127",
+        "stderr": "/tmp/r14_t047_uygve667/zdot_miss/.zshrc:5: command not found: conda"
+      },
+      "before_state": {
+        "work_dir_entries": []
+      },
+      "after_state": {
+        "work_dir_entries": []
+      },
+      "passed": true
+    },
+    {
+      "name": "user_config_isolation",
+      "category": "edge",
+      "input": {
+        "checked_path": "/home/vscode/.zshrc"
+      },
+      "expected": {
+        "unchanged": true
+      },
+      "actual": {
+        "unchanged": true
+      },
+      "before_state": {
+        "path": "/home/vscode/.zshrc",
+        "exists": true,
+        "size": 95,
+        "mtime_ns": 1795893748275786495
+      },
+      "after_state": {
+        "path": "/home/vscode/.zshrc",
+        "exists": true,
+        "size": 95,
+        "mtime_ns": 1795893748275786495
+      },
+      "passed": true
+    }
+  ]
+}
