@@ -4,6 +4,7 @@ if ! is-at-least 5.7; then
   _composer () {
     local curcontext="$curcontext" state line
     typeset -A opt_args
+
     _arguments '*:: :->subcmds'
 
     if (( CURRENT == 1 )) || ( (( CURRENT == 2 )) && [[ "$words[1]" = "global" ]] ); then
@@ -13,7 +14,7 @@ if ! is-at-least 5.7; then
         /Available commands/{ r=1 }
         r == 1 && /^[ \t]*[a-z]+/{
           gsub(/^[ \t]+/, "")
-          gsub(/  +/, ":")
+          gsub(/ +/, ":")
           print $0
         }
       ')"}")
@@ -29,7 +30,6 @@ if ! is-at-least 5.7; then
   compdef _composer composer
   compdef _composer composer.phar
 fi
-
 
 ## Aliases
 alias c='composer'
@@ -50,27 +50,22 @@ alias csu='composer self-update'
 alias cu='composer update'
 alias cuh='composer update --working-dir=$(composer config -g home)'
 
-
 ## If Composer not found, try to add known directories to $PATH
 if (( ! $+commands[composer] )); then
   [[ -d "$HOME/.composer/vendor/bin" ]] && export PATH="$PATH:$HOME/.composer/vendor/bin"
   [[ -d "$HOME/.config/composer/vendor/bin" ]] && export PATH="$PATH:$HOME/.config/composer/vendor/bin"
-
   # If still not found, don't do the rest of the script
   (( $+commands[composer] )) || return 0
 fi
 
-
 ## Add Composer's global binaries to PATH
 autoload -Uz _store_cache _retrieve_cache _cache_invalid
 _retrieve_cache composer
-
 if [[ -z $__composer_bin_dir ]]; then
   __composer_bin_dir=$(composer global config bin-dir --absolute 2>/dev/null)
   _store_cache composer __composer_bin_dir
 fi
 
-# Add Composer's global binaries to PATH
-export PATH="$PATH:$__composer_bin_dir"
-
+# Add Composer's global binaries to PATH only when non-empty
+[[ -n "$__composer_bin_dir" ]] && export PATH="$PATH:$__composer_bin_dir"
 unset __composer_bin_dir

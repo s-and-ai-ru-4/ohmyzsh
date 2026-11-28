@@ -1,0 +1,237 @@
+{
+  "task_id": "R14-T049",
+  "timestamp_utc": "2026-11-28T21:18:22.581519+00:00",
+  "tool_versions": {
+    "python3": "Python 3.12.3",
+    "zsh": "zsh 5.9 (x86_64-ubuntu-linux-gnu)",
+    "git": "git version 2.56.1",
+    "git_branch": "R14-T049",
+    "git_head": "abfce729",
+    "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39"
+  },
+  "summary": {
+    "total": 7,
+    "success_category": 4,
+    "edge_category": 3,
+    "passed": 7,
+    "failed": 0,
+    "coverage_ok": true
+  },
+  "passed": true,
+  "cases": [
+    {
+      "name": "native_syntax_composer_plugin",
+      "category": "success",
+      "input": {
+        "cmd": [
+          "zsh",
+          "-n",
+          "plugins/composer/composer.plugin.zsh"
+        ]
+      },
+      "expected": {
+        "returncode": 0
+      },
+      "actual": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "passed": true
+    },
+    {
+      "name": "native_syntax_composer_fixture",
+      "category": "success",
+      "input": {
+        "cmd": [
+          "zsh",
+          "-n",
+          "plugins/composer/composer.test.zsh"
+        ]
+      },
+      "expected": {
+        "returncode": 0
+      },
+      "actual": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "passed": true
+    },
+    {
+      "name": "repeatable_fixture_entry_point_and_cleanup",
+      "category": "success",
+      "input": {
+        "cmd": [
+          "zsh",
+          "plugins/composer/composer.test.zsh"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "contains": "ALL COMPOSER FIXTURE TESTS PASSED",
+        "leftover_temp_entries": []
+      },
+      "actual": {
+        "returncode": 0,
+        "stdout": "PASS: zsh -n syntax check\nPASS: c alias expansion\nPASS: ccp alias expansion\nPASS: cdo alias expansion\nPASS: PATH includes stubbed composer global bin-dir\nPASS: quoted argv preservation for c, ccp, cdo\nPASS: missing composer sources cleanly\nPASS: missing composer c exits 127\nALL COMPOSER FIXTURE TESTS PASSED",
+        "stderr": "compdump:138: command not found: mv\ncompdump:138: command not found: mv"
+      },
+      "before_state": {
+        "tmpdir_entries": []
+      },
+      "after_state": {
+        "tmpdir_entries": []
+      },
+      "passed": true
+    },
+    {
+      "name": "fixture_failure_propagation_and_cleanup",
+      "category": "edge",
+      "input": {
+        "cmd": [
+          "zsh",
+          "plugins/composer/composer.test.zsh"
+        ],
+        "ZSH": "nonexistent_repo"
+      },
+      "expected": {
+        "nonzero_returncode": true,
+        "leftover_temp_entries": []
+      },
+      "actual": {
+        "returncode": 1,
+        "stderr": "ERROR: plugin file not found at /tmp/r14_t049_idu2i96v/nonexistent_repo/plugins/composer/composer.plugin.zsh"
+      },
+      "before_state": {
+        "tmpdir_entries": []
+      },
+      "after_state": {
+        "tmpdir_entries": []
+      },
+      "passed": true
+    },
+    {
+      "name": "entry_points_c_ccp_cdo_quoting_and_path",
+      "category": "success",
+      "input": {
+        "commands": [
+          "c --working-dir=\"my project\" status",
+          "ccp \"laravel/laravel\" \"my blog app\"",
+          "cdo --no-dev"
+        ],
+        "composer_stubbed": true
+      },
+      "expected": {
+        "returncode": 0,
+        "argv_calls": [
+          [
+            "global",
+            "config",
+            "bin-dir",
+            "--absolute"
+          ],
+          [
+            "--working-dir=my project",
+            "status"
+          ],
+          [
+            "create-project",
+            "laravel/laravel",
+            "my blog app"
+          ],
+          [
+            "dump-autoload",
+            "-o",
+            "--no-dev"
+          ]
+        ],
+        "global_bin_added_to_path": true
+      },
+      "actual": {
+        "returncode": 0,
+        "argv_calls": [
+          [
+            "global",
+            "config",
+            "bin-dir",
+            "--absolute"
+          ],
+          [
+            "--working-dir=my project",
+            "status"
+          ],
+          [
+            "create-project",
+            "laravel/laravel",
+            "my blog app"
+          ],
+          [
+            "dump-autoload",
+            "-o",
+            "--no-dev"
+          ]
+        ],
+        "global_bin_added_to_path": true,
+        "stderr": "compdump:138: command not found: mv"
+      },
+      "before_state": {
+        "global_bin_in_path": false
+      },
+      "after_state": {
+        "global_bin_in_path": true
+      },
+      "passed": true
+    },
+    {
+      "name": "missing_composer_dependency_branch",
+      "category": "edge",
+      "input": {
+        "command": "c --version",
+        "composer_on_path": false
+      },
+      "expected": {
+        "shell_returncode": 0,
+        "source_ok": true,
+        "c_exit_status": 127
+      },
+      "actual": {
+        "shell_returncode": 0,
+        "stdout": "SOURCE_OK=1\nC_EXIT=127",
+        "stderr": "compdump:138: command not found: mv\n/tmp/r14_t049_idu2i96v/zdot_miss/.zshrc:7: command not found: composer"
+      },
+      "before_state": {
+        "work_dir_entries": []
+      },
+      "after_state": {
+        "work_dir_entries": []
+      },
+      "passed": true
+    },
+    {
+      "name": "user_config_isolation",
+      "category": "edge",
+      "input": {
+        "checked_path": "/home/vscode/.zshrc"
+      },
+      "expected": {
+        "unchanged": true
+      },
+      "actual": {
+        "unchanged": true
+      },
+      "before_state": {
+        "path": "/home/vscode/.zshrc",
+        "exists": true,
+        "size": 95,
+        "mtime_ns": 1795893748275786495
+      },
+      "after_state": {
+        "path": "/home/vscode/.zshrc",
+        "exists": true,
+        "size": 95,
+        "mtime_ns": 1795893748275786495
+      },
+      "passed": true
+    }
+  ]
+}
