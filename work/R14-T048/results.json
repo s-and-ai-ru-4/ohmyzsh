@@ -1,0 +1,233 @@
+{
+  "task_id": "R14-T048",
+  "timestamp_utc": "2026-11-28T21:09:48.261081+00:00",
+  "tool_versions": {
+    "python3": "Python 3.12.3",
+    "zsh": "zsh 5.9 (x86_64-ubuntu-linux-gnu)",
+    "git": "git version 2.56.1",
+    "git_branch": "R14-T048",
+    "git_head": "abfce729",
+    "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39"
+  },
+  "summary": {
+    "total": 7,
+    "success_category": 4,
+    "edge_category": 3,
+    "passed": 7,
+    "failed": 0,
+    "coverage_ok": true
+  },
+  "passed": true,
+  "cases": [
+    {
+      "name": "native_syntax_rails_plugin",
+      "category": "success",
+      "input": {
+        "cmd": [
+          "zsh",
+          "-n",
+          "plugins/rails/rails.plugin.zsh"
+        ]
+      },
+      "expected": {
+        "returncode": 0
+      },
+      "actual": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "passed": true
+    },
+    {
+      "name": "native_syntax_rails_fixture",
+      "category": "success",
+      "input": {
+        "cmd": [
+          "zsh",
+          "-n",
+          "plugins/rails/rails.test.zsh"
+        ]
+      },
+      "expected": {
+        "returncode": 0
+      },
+      "actual": {
+        "returncode": 0,
+        "stderr": ""
+      },
+      "passed": true
+    },
+    {
+      "name": "zsh_fixture_suite",
+      "category": "success",
+      "input": {
+        "cmd": [
+          "zsh",
+          "plugins/rails/rails.test.zsh"
+        ]
+      },
+      "expected": {
+        "returncode": 0,
+        "contains": "ALL RAILS FIXTURE TESTS PASSED"
+      },
+      "actual": {
+        "returncode": 0,
+        "stdout": "PASS: rails alias\nPASS: rake alias\nPASS: devlog alias\nPASS: non-executable bin/rails exits 126\nPASS: non-executable bin/rails diagnostic printed\nPASS: recovered bin/rails exits 0\nPASS: quoted argv preservation for rails, rake, and devlog\nPASS: missing rails exits 127\nPASS: missing rails diagnostic printed\nALL RAILS FIXTURE TESTS PASSED",
+        "stderr": "compdump:138: command not found: mv\ncompdef: unknown command or service: rails\ncompdump:138: command not found: mv\ncompdef: unknown command or service: rails"
+      },
+      "passed": true
+    },
+    {
+      "name": "failure_branch_nonexec_bin_rails_diagnostic",
+      "category": "edge",
+      "input": {
+        "command": "rails server -p 3000 \"my app\"",
+        "bin_rails_mode": "0o644"
+      },
+      "expected": {
+        "returncode": 126,
+        "stderr_contains": "chmod +x bin/rails"
+      },
+      "actual": {
+        "returncode": 126,
+        "stderr": "compdump:138: command not found: mv\ncompdef: unknown command or service: rails\nrails plugin: 'bin/rails' exists but is not executable. Run 'chmod +x bin/rails' and retry.",
+        "stub_calls": []
+      },
+      "before_state": {
+        "bin_rails_mode": "0o644",
+        "executable": false
+      },
+      "after_state": {
+        "bin_rails_mode": "0o644",
+        "executable": false
+      },
+      "passed": true
+    },
+    {
+      "name": "recovered_rails_rake_devlog_entry_points",
+      "category": "success",
+      "input": {
+        "commands": [
+          "rails server -p 3000 \"my app\"",
+          "rake db:migrate \"SCOPE=my users\"",
+          "devlog"
+        ],
+        "bin_rails_mode": "0o755"
+      },
+      "expected": {
+        "returncode": 0,
+        "calls": [
+          {
+            "cmd": "bin/rails",
+            "argv": [
+              "server",
+              "-p",
+              "3000",
+              "my app"
+            ]
+          },
+          {
+            "cmd": "bin/rake",
+            "argv": [
+              "db:migrate",
+              "SCOPE=my users"
+            ]
+          },
+          {
+            "cmd": "tail",
+            "argv": [
+              "-f",
+              "log/development.log"
+            ]
+          }
+        ]
+      },
+      "actual": {
+        "returncode": 0,
+        "calls": [
+          {
+            "cmd": "bin/rails",
+            "argv": [
+              "server",
+              "-p",
+              "3000",
+              "my app"
+            ]
+          },
+          {
+            "cmd": "bin/rake",
+            "argv": [
+              "db:migrate",
+              "SCOPE=my users"
+            ]
+          },
+          {
+            "cmd": "tail",
+            "argv": [
+              "-f",
+              "log/development.log"
+            ]
+          }
+        ],
+        "stderr": "compdump:138: command not found: mv\ncompdef: unknown command or service: rails"
+      },
+      "before_state": {
+        "bin_rails_mode": "0o644"
+      },
+      "after_state": {
+        "bin_rails_mode": "0o755",
+        "executable": true
+      },
+      "passed": true
+    },
+    {
+      "name": "missing_rails_dependency_diagnostic",
+      "category": "edge",
+      "input": {
+        "command": "rails --version",
+        "rails_on_path": false
+      },
+      "expected": {
+        "returncode": 127,
+        "stderr_contains": "not found in bin/, script/, or PATH"
+      },
+      "actual": {
+        "returncode": 127,
+        "stderr": "compdump:138: command not found: mv\ncompdef: unknown command or service: rails\nrails plugin: 'rails' not found in bin/, script/, or PATH. Run from a Rails project root or install the rails gem."
+      },
+      "before_state": {
+        "work_dir_entries": []
+      },
+      "after_state": {
+        "work_dir_entries": []
+      },
+      "passed": true
+    },
+    {
+      "name": "user_config_isolation",
+      "category": "edge",
+      "input": {
+        "checked_path": "/home/vscode/.zshrc"
+      },
+      "expected": {
+        "unchanged": true
+      },
+      "actual": {
+        "unchanged": true
+      },
+      "before_state": {
+        "path": "/home/vscode/.zshrc",
+        "exists": true,
+        "size": 95,
+        "mtime_ns": 1795893748275786495
+      },
+      "after_state": {
+        "path": "/home/vscode/.zshrc",
+        "exists": true,
+        "size": 95,
+        "mtime_ns": 1795893748275786495
+      },
+      "passed": true
+    }
+  ]
+}

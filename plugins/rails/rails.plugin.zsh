@@ -1,15 +1,27 @@
 # rails command wrapper
 function _rails_command () {
   if [ -e "bin/stubs/rails" ]; then
-    bin/stubs/rails $@
+    if [ ! -x "bin/stubs/rails" ]; then
+      print -u2 "rails plugin: 'bin/stubs/rails' exists but is not executable. Run 'chmod +x bin/stubs/rails' and retry."
+      return 126
+    fi
+    bin/stubs/rails "$@"
   elif [ -e "bin/rails" ]; then
-    bin/rails $@
+    if [ ! -x "bin/rails" ]; then
+      print -u2 "rails plugin: 'bin/rails' exists but is not executable. Run 'chmod +x bin/rails' and retry."
+      return 126
+    fi
+    bin/rails "$@"
   elif [ -e "script/rails" ]; then
-    ruby script/rails $@
+    ruby script/rails "$@"
   elif [ -e "script/server" ]; then
-    ruby script/$@
+    ruby script/"$@"
   else
-    command rails $@
+    if (( ! $+commands[rails] )); then
+      print -u2 "rails plugin: 'rails' not found in bin/, script/, or PATH. Run from a Rails project root or install the rails gem."
+      return 127
+    fi
+    command rails "$@"
   fi
 }
 
@@ -19,13 +31,25 @@ compdef _rails_command=rails
 # rake command wrapper
 function _rake_command () {
   if [ -e "bin/stubs/rake" ]; then
-    bin/stubs/rake $@
+    if [ ! -x "bin/stubs/rake" ]; then
+      print -u2 "rails plugin: 'bin/stubs/rake' exists but is not executable. Run 'chmod +x bin/stubs/rake' and retry."
+      return 126
+    fi
+    bin/stubs/rake "$@"
   elif [ -e "bin/rake" ]; then
-    bin/rake $@
+    if [ ! -x "bin/rake" ]; then
+      print -u2 "rails plugin: 'bin/rake' exists but is not executable. Run 'chmod +x bin/rake' and retry."
+      return 126
+    fi
+    bin/rake "$@"
   elif type bundle &> /dev/null && [[ -e "Gemfile" || -e "gems.rb" ]]; then
-    bundle exec rake $@
+    bundle exec rake "$@"
   else
-    command rake $@
+    if (( ! $+commands[rake] )); then
+      print -u2 "rails plugin: 'rake' not found in bin/, Bundler, or PATH. Run from a Rails project root or install rake."
+      return 127
+    fi
+    command rake "$@"
   fi
 }
 
@@ -102,11 +126,11 @@ alias rkt='rake test'
 # queue, ...). Each one gets its own namespaced task, e.g. `db:migrate:cache`.
 # The functions below take an optional database name as the first argument:
 #
-#   rdm                    ->  rails db:migrate
-#   rdm cache              ->  rails db:migrate:cache
-#   rdm VERSION=20231225   ->  rails db:migrate VERSION=20231225
-#   rdm cache STEP=2       ->  rails db:migrate:cache STEP=2
-#   rdm --trace            ->  rails db:migrate --trace
+#   rdm                -> rails db:migrate
+#   rdm cache          -> rails db:migrate:cache
+#   rdm VERSION=20231225 -> rails db:migrate VERSION=20231225
+#   rdm cache STEP=2   -> rails db:migrate:cache STEP=2
+#   rdm --trace        -> rails db:migrate --trace
 #
 # The first argument is read as a database name only when it is a bare word.
 # Flags (--trace), variables (STEP=2) and other tasks (db:seed) are passed
@@ -114,7 +138,6 @@ alias rkt='rake test'
 function _rails_db_command() {
   local task="$1"
   shift
-
   if [[ $# -gt 0 && "$1" != -* && "$1" != *=* && "$1" != *:* ]]; then
     task="$task:$1"
     shift
@@ -122,7 +145,6 @@ function _rails_db_command() {
     local -a cmd=(rails "$task" "$@")
     print -u2 -r -- "Running: ${cmd[*]}"
   fi
-
   rails "$task" "$@"
 }
 
