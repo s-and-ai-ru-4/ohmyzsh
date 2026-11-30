@@ -1,8 +1,7 @@
 # Nmap plugin
 
-Adds some useful aliases for [Nmap](https://nmap.org/) similar to the profiles in zenmap.
-
-To use it, add `nmap` to the plugins array in your zshrc file:
+Adds aliases for common [Nmap](https://nmap.org/) scan modes. To use it, add
+`nmap` to the plugins array in your zshrc file:
 
 ```zsh
 plugins=(... nmap)
@@ -10,18 +9,54 @@ plugins=(... nmap)
 
 ## Aliases
 
-- `nmap_open_ports`: scan for open ports on target.
-- `nmap_list_interfaces`: list all network interfaces on host where the command runs.
-- `nmap_slow`: slow scan that avoids to spam the targets logs.
-- `nmap_fin`: scan to see if hosts are up with TCP FIN scan.
-- `nmap_full`: aggressive full scan that scans all ports, tries to determine OS and service versions.
-- `nmap_check_for_firewall`: TCP ACK scan to check for firewall existence.
-- `nmap_ping_through_firewall`: host discovery with SYN and ACK probes instead of just pings to avoid firewall restrictions.
-- `nmap_fast`: fast scan of the top 300 popular ports.
-- `nmap_detect_versions`: detects versions of services and OS, runs on all ports.
-- `nmap_check_for_vulns`: uses vulscan script to check target services for vulnerabilities.
-- `nmap_full_udp`: same as full but via UDP.
-- `nmap_traceroute`: try to traceroute using the most common ports.
-- `nmap_full_with_scripts`: same as nmap_full but also runs all the scripts.
-- `nmap_web_safe_osscan`: little "safer" scan for OS version  as connecting to only HTTP and HTTPS ports doesn't look so attacking.
-- `nmap_ping_scan`: ICMP scan for active hosts.
+- `nmap_open_ports`: run `nmap --open` to show open ports.
+- `nmap_list_interfaces`: run `nmap --iflist` to list local interfaces.
+- `nmap_slow`: run `sudo nmap -sS -v -T1` for a slow SYN scan.
+- `nmap_fin`: TCP FIN scan.
+- `nmap_full`: aggressive full-port scan with OS and service detection.
+- `nmap_check_for_firewall`: TCP ACK scan.
+- `nmap_ping_through_firewall`: host discovery with SYN/ACK probes.
+- `nmap_fast`: fast scan of common ports.
+- `nmap_detect_versions`: service and OS version detection.
+- `nmap_check_for_vulns`: run Nmap's vulnerability scripts.
+- `nmap_full_udp`: full UDP scan.
+- `nmap_traceroute`: traceroute using common ports.
+- `nmap_full_with_scripts`: full scan with scripts.
+- `nmap_web_safe_osscan`: OS scan limited to HTTP/HTTPS ports.
+- `nmap_ping_scan`: ICMP host discovery.
+
+## Reproducible usage example (no network scan)
+
+This fixture demonstrates the exact arguments passed by `nmap_open_ports` without
+contacting a host. It requires only Zsh and a temporary directory:
+
+```zsh
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+cat > "$tmp/nmap" <<'SH'
+#!/bin/sh
+printf 'nmap argv:'
+printf ' <%s>' "$@"
+printf '\n'
+SH
+chmod +x "$tmp/nmap"
+PATH="$tmp:$PATH" zsh -f -c 'source ./plugins/nmap/nmap.plugin.zsh; eval "nmap_open_ports 192.0.2.10"'
+test -x "$tmp/nmap" && printf 'state: stub executable present\n'
+# nmap argv: <--open> <192.0.2.10>
+# state: stub executable present
+```
+
+The test target `192.0.2.10` is a documentation-only address. The fixture's output
+verifies the command and argument order; the stub does not perform a scan.
+
+For a real scan, use an address or hostname you own or are explicitly authorized to
+test, for example:
+
+```zsh
+nmap_open_ports 192.0.2.10
+nmap_list_interfaces
+nmap_slow 192.0.2.10
+```
+
+The first command expands to `nmap --open 192.0.2.10`; the second to
+`nmap --iflist`; and the third to `sudo nmap -sS -v -T1 192.0.2.10`.

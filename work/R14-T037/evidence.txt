@@ -1,0 +1,19 @@
+task=R14-T037
+zsh 5.9 (x86_64-ubuntu-linux-gnu)
+Python 3.14.4
+case=README-example-executed-verbatim
+actual_exit_status=0
+expected_output='nmap argv: <--open> <192.0.2.10>\nstate: stub executable present\n'
+actual_output='nmap argv: <--open> <192.0.2.10>\nstate: stub executable present\n'
+actual_stderr=''
+case=interface-and-slow-scan-aliases
+actual_exit_status=0
+actual_nmap_argv=['--iflist']
+actual_sudo_argv=['nmap', '-sS', '-v', '-T1', '192.0.2.10']
+actual_stderr=''
+case=missing-nmap
+actual_exit_status=127
+actual_stderr='(eval):1: command not found: nmap\n'
+state_before='must remain unchanged\n'
+state_after='must remain unchanged\n'
+PASS: README example, alias arguments, missing-Nmap failure and state isolation
