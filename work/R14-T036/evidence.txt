@@ -1,0 +1,39 @@
+task=R14-T036
+zsh 5.9 (x86_64-ubuntu-linux-gnu)
+Python 3.14.4
+case=home-directory-precedes-xdg
+actual_exit_status=0
+state_before={'NVM_DIR': '<unset>', 'NVM_HOMEBREW': '<unset>'}
+state_after={'NVM_DIR': '/tmp/omz-nvm-f30opeqg/home/.nvm', 'NVM_HOMEBREW': '<unset>'}
+expected_stdout=['NVM_DIR:/tmp/omz-nvm-f30opeqg/home/.nvm', 'NVM_HOMEBREW:<unset>', 'NVM_TEST_LOADED:1']
+actual_stdout=['NVM_DIR:/tmp/omz-nvm-f30opeqg/home/.nvm', 'NVM_HOMEBREW:<unset>', 'NVM_TEST_LOADED:1']
+actual_stderr=''
+case=explicit-NVM_DIR-wins
+actual_exit_status=0
+state_before={'NVM_DIR': '/tmp/omz-nvm-f30opeqg/custom-nvm', 'NVM_HOMEBREW': '<unset>'}
+state_after={'NVM_DIR': '/tmp/omz-nvm-f30opeqg/custom-nvm', 'NVM_HOMEBREW': '<unset>'}
+expected_stdout=['NVM_DIR:/tmp/omz-nvm-f30opeqg/custom-nvm', 'NVM_HOMEBREW:<unset>', 'NVM_TEST_LOADED:1']
+actual_stdout=['NVM_DIR:/tmp/omz-nvm-f30opeqg/custom-nvm', 'NVM_HOMEBREW:<unset>', 'NVM_TEST_LOADED:1']
+actual_stderr=''
+case=xdg-fallback
+actual_exit_status=0
+state_before={'NVM_DIR': '<unset>', 'NVM_HOMEBREW': '<unset>'}
+state_after={'NVM_DIR': '/tmp/omz-nvm-f30opeqg/xdg/nvm', 'NVM_HOMEBREW': '<unset>'}
+expected_stdout=['NVM_DIR:/tmp/omz-nvm-f30opeqg/xdg/nvm', 'NVM_HOMEBREW:<unset>', 'NVM_TEST_LOADED:1']
+actual_stdout=['NVM_DIR:/tmp/omz-nvm-f30opeqg/xdg/nvm', 'NVM_HOMEBREW:<unset>', 'NVM_TEST_LOADED:1']
+actual_stderr=''
+case=homebrew-path-remains-available
+actual_exit_status=0
+state_before={'NVM_DIR': '<unset>', 'NVM_HOMEBREW': '<unset>'}
+state_after={'NVM_DIR': '/tmp/omz-nvm-f30opeqg/brew-prefix/opt/nvm', 'NVM_HOMEBREW': '/tmp/omz-nvm-f30opeqg/brew-prefix/opt/nvm'}
+expected_stdout=['NVM_DIR:/tmp/omz-nvm-f30opeqg/brew-prefix/opt/nvm', 'NVM_HOMEBREW:/tmp/omz-nvm-f30opeqg/brew-prefix/opt/nvm', 'NVM_TEST_LOADED:1']
+actual_stdout=['NVM_DIR:/tmp/omz-nvm-f30opeqg/brew-prefix/opt/nvm', 'NVM_HOMEBREW:/tmp/omz-nvm-f30opeqg/brew-prefix/opt/nvm', 'NVM_TEST_LOADED:1']
+actual_stderr=''
+case=missing-installation-is-safe
+actual_exit_status=0
+state_before={'NVM_DIR': '<unset>', 'NVM_HOMEBREW': '<unset>'}
+state_after={'NVM_DIR': '<unset>', 'NVM_HOMEBREW': '<unset>'}
+expected_stdout=['NVM_DIR:<unset>', 'NVM_HOMEBREW:<unset>', 'NVM_TEST_LOADED:<unset>']
+actual_stdout=['NVM_DIR:<unset>', 'NVM_HOMEBREW:<unset>', 'NVM_TEST_LOADED:<unset>']
+actual_stderr=''
+PASS: explicit, home, XDG and Homebrew resolution plus missing-installation edge case
