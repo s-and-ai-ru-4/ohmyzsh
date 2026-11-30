@@ -1,0 +1,61 @@
+{
+  "task": "R14-T059",
+  "plugin": "history",
+  "timestamp": "2026-11-30T12:27:11.364434+00:00",
+  "total": 8,
+  "passed": 8,
+  "categories_passed": [
+    "edge",
+    "success"
+  ],
+  "results": [
+    {
+      "name": "native_syntax_history_plugin",
+      "category": "success",
+      "passed": true,
+      "detail": "zsh -n exit=0"
+    },
+    {
+      "name": "native_syntax_history_fixture",
+      "category": "success",
+      "passed": true,
+      "detail": "zsh -n exit=0"
+    },
+    {
+      "name": "zsh_fixture_suite",
+      "category": "success",
+      "passed": true,
+      "detail": "ALL HISTORY FIXTURE TESTS PASSED"
+    },
+    {
+      "name": "alias_definitions_correct",
+      "category": "success",
+      "passed": true,
+      "detail": "h=[history], hl=[history | less], hs=[history | grep], hsi=[history | grep -i]"
+    },
+    {
+      "name": "hs_grep_filter",
+      "category": "success",
+      "passed": true,
+      "detail": "git_commit=True, git_push=True, docker_filtered=True"
+    },
+    {
+      "name": "hsi_case_insensitive",
+      "category": "success",
+      "passed": true,
+      "detail": "matched_lowercase_git=True, docker_filtered=True"
+    },
+    {
+      "name": "hs_no_match_exits_nonzero",
+      "category": "edge",
+      "passed": true,
+      "detail": "RC=1 (grep returns 1 when pattern not found)"
+    },
+    {
+      "name": "user_config_isolation",
+      "category": "edge",
+      "passed": true,
+      "detail": "HISTFILE_unchanged=True, HISTSIZE_unchanged=True"
+    }
+  ]
+}
