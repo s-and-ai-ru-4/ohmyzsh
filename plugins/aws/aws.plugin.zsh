@@ -1,9 +1,9 @@
 function agp() {
-  echo $AWS_PROFILE
+  print -r -- "$AWS_PROFILE"
 }
 
 function agr() {
-  echo $AWS_REGION
+  print -r -- "$AWS_REGION"
 }
 
 # Update state file if enabled

@@ -29,9 +29,11 @@ plugins=(... aws)
    [official guide](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html).
    Run `acp` without arguments to clear the profile.
 
-* `agp`: gets the current value of `$AWS_PROFILE`.
+* `agp`: prints the current value of `$AWS_PROFILE` as one literal value (including spaces or wildcard characters).
 
-* `agr`: gets the current value of `$AWS_REGION`.
+* `agr`: prints the current value of `$AWS_REGION` as one literal value (including spaces or wildcard characters).
+
+When profile state is enabled, `_aws_update_state` writes the selected profile and region to `AWS_STATE_FILE`. The state file's parent directory must already exist; otherwise the function returns a non-zero status without creating directories.
 
 * `aws_change_access_key`: changes the AWS access key of a profile.
 
