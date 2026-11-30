@@ -68,3 +68,6 @@ Array of virtual environment names to be checked, in order, by `vrun` and `auto_
 This means these functions will load the first existing virtual environment in this list.
 Duplicate names are ignored.
 
+## Paths and patterns
+
+`pyfind` searches for files matching the literal `*.py` name pattern, and `pygrep` limits recursive search to Python files. Quote paths containing spaces and wildcard patterns when passing them as arguments so the shell preserves them as one argument.
