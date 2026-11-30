@@ -58,4 +58,4 @@ plugins=(... podman)
 
 ## Command behavior
 
-The `pbl`, `pcin`, and `pcls` aliases pass their arguments to Podman. `pbl` builds an image, `pcin` inspects the named container and reports an error when it cannot be found, and `pcls` lists containers. These commands do not change unrelated shell or filesystem state.
+The `pbl`, `pcin`, and `pcls` aliases pass their arguments to Podman. `pbl` builds an image, `pcin` inspects the named container and reports Podman's error when it cannot be found, and `pcls` lists containers. Options such as `--all` are passed through unchanged.
