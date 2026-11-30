@@ -35,3 +35,10 @@ plugins=(... conda)
 | `cnu`    | `conda update`                          | Update conda package manager                                                    |
 | `cnua`   | `conda update --all`                    | Update all installed packages                                                   |
 | `cnuc`   | `conda update conda`                    | Update conda package manager                                                    |
+
+## Alias argument behavior
+
+- `cna` expands to `conda activate` and forwards the target environment name as given.
+- `cnab` expands to `conda activate base`, explicitly targeting the `base` environment.
+- `cncf` expands to `conda env create -f` and requires an environment file path; invoking it without a file argument fails.
+  
