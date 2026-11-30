@@ -1,0 +1,98 @@
+{
+  "task": "R14-T028",
+  "tests": [
+    {
+      "name": "rsync_copy_missing_source_fails",
+      "expected_argv": [
+        [
+          "-avz",
+          "--progress",
+          "-h",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-o2qhkxnc/work/missing file.txt",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-o2qhkxnc/work/dest.txt"
+        ]
+      ],
+      "actual_argv": [
+        [
+          "-avz",
+          "--progress",
+          "-h",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-o2qhkxnc/work/missing file.txt",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-o2qhkxnc/work/dest.txt"
+        ]
+      ],
+      "expected_exit": 23,
+      "actual_exit": 23,
+      "stderr": "rsync: link_stat \"/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-o2qhkxnc/work/missing file.txt\" failed: No such file or directory (2)",
+      "pass": true
+    },
+    {
+      "name": "rsync_copy_corrected_succeeds",
+      "expected_argv": [
+        [
+          "-avz",
+          "--progress",
+          "-h",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-06boubw3/work/hello world.txt",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-06boubw3/work/copied.txt"
+        ]
+      ],
+      "actual_argv": [
+        [
+          "-avz",
+          "--progress",
+          "-h",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-06boubw3/work/hello world.txt",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-06boubw3/work/copied.txt"
+        ]
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "name": "rsync_move_and_update_succeed",
+      "expected_argv": [
+        [
+          "-avz",
+          "--progress",
+          "-h",
+          "--remove-source-files",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-m9oohx3t/work/move_me.txt",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-m9oohx3t/work/moved.txt"
+        ],
+        [
+          "-avzu",
+          "--progress",
+          "-h",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-m9oohx3t/work/update_me.txt",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-m9oohx3t/work/updated.txt"
+        ]
+      ],
+      "actual_argv": [
+        [
+          "-avz",
+          "--progress",
+          "-h",
+          "--remove-source-files",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-m9oohx3t/work/move_me.txt",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-m9oohx3t/work/moved.txt"
+        ],
+        [
+          "-avzu",
+          "--progress",
+          "-h",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-m9oohx3t/work/update_me.txt",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/rsync-diag-m9oohx3t/work/updated.txt"
+        ]
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stderr": "",
+      "pass": true
+    }
+  ],
+  "python": "3.9.6",
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)"
+}
