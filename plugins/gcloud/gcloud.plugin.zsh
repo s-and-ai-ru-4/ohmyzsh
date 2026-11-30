@@ -29,11 +29,18 @@ if [[ -z "${CLOUDSDK_HOME}" ]]; then
     fi
   done
   unset search_locations gcloud_sdk_location
+elif [[ ! -d "${CLOUDSDK_HOME}" ]]; then
+  print -u2 "gcloud plugin: CLOUDSDK_HOME is set to '${CLOUDSDK_HOME}', but the directory does not exist. Check your path or unset CLOUDSDK_HOME to use auto-detection."
+  return 1
 fi
 
 if (( ${+CLOUDSDK_HOME} )); then
   # Source path file
-  if [[ -f "${CLOUDSDK_HOME}/path.zsh.inc" ]]; then
+  if [[ -e "${CLOUDSDK_HOME}/path.zsh.inc" ]]; then
+    if [[ ! -r "${CLOUDSDK_HOME}/path.zsh.inc" ]]; then
+      print -u2 "gcloud plugin: '${CLOUDSDK_HOME}/path.zsh.inc' exists but is not readable. Run 'chmod +r ${CLOUDSDK_HOME}/path.zsh.inc' and retry."
+      return 126
+    fi
     source "${CLOUDSDK_HOME}/path.zsh.inc"
   fi
 
@@ -42,7 +49,11 @@ if (( ${+CLOUDSDK_HOME} )); then
     "${CLOUDSDK_HOME}/completion.zsh.inc"             # default location
     "/usr/share/google-cloud-sdk/completion.zsh.inc"  # apt-based location
   ); do
-    if [[ -f "${comp_file}" ]]; then
+    if [[ -e "${comp_file}" ]]; then
+      if [[ ! -r "${comp_file}" ]]; then
+        print -u2 "gcloud plugin: '${comp_file}' exists but is not readable. Run 'chmod +r ${comp_file}' and retry."
+        return 126
+      fi
       source "${comp_file}"
       break
     fi

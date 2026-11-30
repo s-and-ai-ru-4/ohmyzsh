@@ -1,0 +1,55 @@
+{
+  "task": "R14-T058",
+  "plugin": "gcloud",
+  "timestamp": "2026-11-30T12:22:08.637544+00:00",
+  "total": 7,
+  "passed": 7,
+  "categories_passed": [
+    "edge",
+    "success"
+  ],
+  "results": [
+    {
+      "name": "native_syntax_gcloud_plugin",
+      "category": "success",
+      "passed": true,
+      "detail": "zsh -n exit=0"
+    },
+    {
+      "name": "native_syntax_gcloud_fixture",
+      "category": "success",
+      "passed": true,
+      "detail": "zsh -n exit=0"
+    },
+    {
+      "name": "zsh_fixture_suite",
+      "category": "success",
+      "passed": true,
+      "detail": "ALL GCLOUD FIXTURE TESTS PASSED"
+    },
+    {
+      "name": "nonexistent_cloudsdk_home_diagnostic",
+      "category": "success",
+      "passed": true,
+      "detail": "diagnostic_present=True, RC=1"
+    },
+    {
+      "name": "unreadable_sdk_file_diagnostic",
+      "category": "success",
+      "passed": true,
+      "detail": "chmod_diagnostic_present=True, RC=126"
+    },
+    {
+      "name": "recovery_corrected_invocation",
+      "category": "edge",
+      "passed": true,
+      "detail": "RC=0, PATH=[yes], COMP=[yes]"
+    },
+    {
+      "name": "user_config_isolation",
+      "category": "edge",
+      "passed": true,
+      "detail": "zshrc_unchanged=True, sentinel_intact=True"
+    }
+  ]
+}
