@@ -14,7 +14,7 @@ plugins=(... kubectl)
 | Alias    | Command                                                 | Description                                                                                      |
 | :------- | :------------------------------------------------------ | :----------------------------------------------------------------------------------------------- |
 | k        | `kubectl`                                               | The kubectl command                                                                              |
-| kca      | `kubectl --all-namespaces`                              | The kubectl command targeting all namespaces                                                     |
+| kca      | `kubectl --all-namespaces`                              | The kubectl command targeting all namespaces; arguments are forwarded unchanged                   |
 | kaf      | `kubectl apply -f`                                      | Apply a YML file                                                                                 |
 | kapk     | `kubectl apply -k`                                      | Apply a kustomization directory                                                                  |
 | keti     | `kubectl exec -ti`                                      | Drop into an interactive terminal on a container                                                 |

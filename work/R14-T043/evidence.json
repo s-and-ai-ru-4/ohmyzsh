@@ -1,0 +1,65 @@
+{
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+  "python": "3.14.6",
+  "process_exit_status": 0,
+  "stderr": "/Users/subodh/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/ohmyzsh/plugins/kubectl/kubectl.plugin.zsh:14: nice(5) failed: operation not permitted\n",
+  "tests": [
+    {
+      "test": "kca forwards quoted args and appends all namespaces",
+      "argv": [
+        "kca",
+        "team space",
+        "*.yaml"
+      ],
+      "expected": [
+        "team space",
+        "*.yaml",
+        "--all-namespaces"
+      ],
+      "actual": [
+        "team space",
+        "*.yaml",
+        "--all-namespaces"
+      ]
+    },
+    {
+      "test": "kaf preserves a path containing spaces",
+      "argv": [
+        "kaf",
+        "manifest file.yaml"
+      ],
+      "expected": [
+        "apply",
+        "-f",
+        "manifest file.yaml"
+      ],
+      "actual": [
+        "apply",
+        "-f",
+        "manifest file.yaml"
+      ]
+    },
+    {
+      "test": "kapk preserves a path containing spaces",
+      "argv": [
+        "kapk",
+        "overlay dir"
+      ],
+      "expected": [
+        "apply",
+        "-k",
+        "overlay dir"
+      ],
+      "actual": [
+        "apply",
+        "-k",
+        "overlay dir"
+      ]
+    },
+    {
+      "test": "unrelated shell state is unchanged",
+      "expected": "keep-me",
+      "actual": "keep-me"
+    }
+  ]
+}
