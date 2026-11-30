@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "dependency": true,
+      "aliases_present": true,
+      "argv": [
+        [
+          "autoremove"
+        ],
+        [
+          "config"
+        ],
+        [
+          "info",
+          "--cask",
+          "demo"
+        ]
+      ],
+      "exit": 0,
+      "marker_before": "unchanged",
+      "marker_after": "unchanged",
+      "path_has_local_sbin": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "dependency": false,
+      "aliases_present": false,
+      "argv": [],
+      "exit": 0,
+      "marker_before": "unchanged",
+      "marker_after": "unchanged",
+      "path_has_local_sbin": false,
+      "stdout": "[oh-my-zsh] /var/folders/6p/mty7mk5d2qbct0dt8m7640600000gn/T/brew-env-kmo5jp78/missing-brew is not executable\nmissing-alias\n",
+      "stderr": ""
+    }
+  ],
+  "python": "3.14.7",
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)"
+}

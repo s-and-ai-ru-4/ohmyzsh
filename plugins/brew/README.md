@@ -72,3 +72,7 @@ manually. See: https://docs.brew.sh/Shell-Completion#configuring-completions-in-
 With the release of Homebrew 1.0, they decided to bundle the zsh completion as part of the brew installation,
 so we no longer ship it with the brew plugin; now it only has brew aliases. If you find that brew completion
 no longer works, make sure you have your Homebrew installation fully up to date.
+
+## When Homebrew is unavailable
+
+If `brew` is not on `PATH` and no supported installation path or executable `BREW_LOCATION` is available, this plugin returns without defining its aliases. The plugin does not install or start Homebrew.
