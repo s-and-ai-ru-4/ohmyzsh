@@ -1,0 +1,75 @@
+{
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+  "python": "3.14.6",
+  "tests": [
+    {
+      "test": "native zsh syntax check",
+      "argv": [
+        "zsh",
+        "-n",
+        "plugins/dash/dash.plugin.zsh"
+      ],
+      "expected_exit_status": 0,
+      "actual_exit_status": 0,
+      "stderr": ""
+    },
+    {
+      "test": "valid second-position keyword produces Python docset completion",
+      "argv": [
+        "_dash"
+      ],
+      "before": {
+        "CURRENT": 2,
+        "words": [
+          "dash",
+          "python"
+        ]
+      },
+      "expected_compadd_args": [
+        "-qS:",
+        "--",
+        "python"
+      ],
+      "actual_compadd_args": [
+        "-qS:",
+        "--",
+        "python"
+      ],
+      "actual_compadd_called": "yes"
+    },
+    {
+      "test": "unrelated state remains unchanged",
+      "expected": "unchanged",
+      "actual": "unchanged"
+    },
+    {
+      "test": "explicit keyword prefix suppresses docset completion",
+      "before": {
+        "CURRENT": 2,
+        "words": [
+          "dash",
+          "python:tuple"
+        ]
+      },
+      "expected_call_count": "1",
+      "actual_call_count": "1"
+    },
+    {
+      "test": "original completion fixture exits successfully",
+      "expected_exit_status": 0,
+      "actual_exit_status": 0,
+      "stderr": ""
+    },
+    {
+      "test": "valid completion expectation detects the one-condition mutant",
+      "mutant": "CURRENT -ne 2 changed to CURRENT -eq 2",
+      "expected_mutant_detected": true,
+      "actual_mutant_detected": true,
+      "actual_compadd_called": null,
+      "actual_exit_status": 0,
+      "stderr": ""
+    }
+  ],
+  "original_stdout": "compadd_called=yes\ncompadd_arg=-qS:\ncompadd_arg=--\ncompadd_arg=python\nkeep_state=unchanged\ncompadd_count_after_valid=1\ncompadd_count_after_keyword_prefix=1\n",
+  "mutant_stdout": "keep_state=unchanged\ncompadd_count_after_valid=0\ncompadd_count_after_keyword_prefix=0\n"
+}

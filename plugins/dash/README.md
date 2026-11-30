@@ -26,3 +26,5 @@ dash golang
 ```
 dash python:tuple
 ```
+
+Docset completion applies to the second word only and is skipped when that word already contains a `keyword:` prefix. It reads enabled docsets from local Dash preferences; no Dash service is contacted while completing.
