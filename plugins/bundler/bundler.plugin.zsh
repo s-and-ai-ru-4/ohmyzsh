@@ -71,14 +71,14 @@ _within-bundled-project() {
 
 _run-with-bundler() {
   if (( ! $+commands[bundle] )) || ! _within-bundled-project; then
-    "$@"
+    command "$@"
     return $?
   fi
 
   if [[ -f "./bin/${1}" ]]; then
-    ./bin/${^^@}
+    "./bin/${1}" "${@:2}"
   else
-    bundle exec "$@"
+    command bundle exec "$@"
   fi
 }
 

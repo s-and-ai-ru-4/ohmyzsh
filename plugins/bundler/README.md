@@ -73,3 +73,17 @@ These gems should not be called with `bundle exec`. Please see [issue #2923](htt
 - `rails`
 - `ruby`
 - `spin`
+
+## Isolated wrapper execution
+
+Inside a project containing `Gemfile` or `gems.rb`, a wrapper uses a local
+`./bin/NAME` binstub when present; otherwise it runs `bundle exec NAME ...`.
+If Bundler is unavailable or the current directory is outside a bundled project,
+the executable is called directly from `PATH`.
+
+Arguments are forwarded as individual arguments. In particular, spaces and wildcard
+characters are not reinterpreted when invoking a local binstub.
+
+The task-specific checks create a temporary project, temporary `PATH`, and stub
+executables. They cover the `bundle exec`, local-binstub, and missing-Bundler paths
+without changing the user's Ruby or Bundler configuration.
