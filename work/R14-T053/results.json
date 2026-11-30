@@ -1,0 +1,57 @@
+{
+  "checks": [
+    {
+      "case": "podman_aliases",
+      "args": [
+        [
+          "build",
+          "Dockerfile",
+          "-t",
+          "demo"
+        ],
+        [
+          "container",
+          "inspect",
+          "demo"
+        ],
+        [
+          "container",
+          "ls",
+          "--all"
+        ]
+      ],
+      "exit": 0,
+      "state": {
+        "marker_before": "keep me",
+        "marker_after": "keep me",
+        "cache_files": [
+          "cache/completions/_podman"
+        ]
+      },
+      "stdout": "",
+      "stderr": "/Users/shreshthsuri/Documents/Codex/2026-11-30/s-ai-open-source-project-your/ohmyzsh/plugins/podman/podman.plugin.zsh:14: nice(5) failed: operation not permitted\n"
+    },
+    {
+      "case": "inspect_missing_container",
+      "args": [
+        [
+          "container",
+          "inspect",
+          "missing"
+        ]
+      ],
+      "exit": 125,
+      "state": {
+        "marker_before": "keep me",
+        "marker_after": "keep me",
+        "cache_files": [
+          "cache/completions/_podman"
+        ]
+      },
+      "stdout": "",
+      "stderr": "/Users/shreshthsuri/Documents/Codex/2026-11-30/s-ai-open-source-project-your/ohmyzsh/plugins/podman/podman.plugin.zsh:14: nice(5) failed: operation not permitted\n"
+    }
+  ],
+  "python": "3.14.7",
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)"
+}

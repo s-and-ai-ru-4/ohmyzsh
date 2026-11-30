@@ -55,3 +55,7 @@ plugins=(... podman)
 | pvprune | `podman volume prune`                         | Cleanup dangling volumes                                                                 |
 | pxc     | `podman container exec`                       | Run a new command in a running container                                                 |
 | pxcit   | `podman container exec --interactive --tty`   | Run a new command in a running container in an interactive shell                         |
+
+## Command behavior
+
+The `pbl`, `pcin`, and `pcls` aliases pass their arguments to Podman. `pbl` builds an image, `pcin` inspects the named container and reports Podman's error when it cannot be found, and `pcls` lists containers. Options such as `--all` are passed through unchanged.
