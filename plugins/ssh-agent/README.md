@@ -143,3 +143,8 @@ zstyle :omz:plugins:ssh-agent ssh-add-args --apple-load-keychain
 Based on code from Joseph M. Reagle: https://www.cygwin.com/ml/cygwin/2001-06/msg00537.html
 
 Agent-forwarding support based on ideas from Florent Thoumie and Jonas Pfenniger
+
+
+## Isolated verification
+
+The plugin requires `~/.ssh` to exist, writes its environment cache to `~/.ssh/environment-$SHORT_HOST` with `0600` permissions, and removes its internal helpers (`_is_agent_running`, `_start_agent`, `_add_identities`) after sourcing. It can be verified independently of a live SSH agent by running in a temporary `HOME`/`ZDOTDIR` with stubbed `ssh-agent`, `ssh-add`, and `ssh-keygen` binaries on `PATH`.
