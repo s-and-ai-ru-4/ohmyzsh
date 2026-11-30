@@ -31,7 +31,7 @@
       "marker_before": "unchanged",
       "marker_after": "unchanged",
       "path_has_local_sbin": false,
-      "stdout": "[oh-my-zsh] /var/folders/6p/mty7mk5d2qbct0dt8m7640600000gn/T/brew-env-3ff0i2v1/missing-brew is not executable\nmissing-alias\n",
+      "stdout": "[oh-my-zsh] /var/folders/6p/mty7mk5d2qbct0dt8m7640600000gn/T/brew-env-kmo5jp78/missing-brew is not executable\nmissing-alias\n",
       "stderr": ""
     }
   ],
