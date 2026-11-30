@@ -1,0 +1,58 @@
+{
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+  "python": "3.14.6",
+  "tests": [
+    {
+      "test": "native zsh syntax check",
+      "argv": [
+        "zsh",
+        "-n",
+        "plugins/sudo/sudo.plugin.zsh"
+      ],
+      "expected_exit_status": 0,
+      "actual_exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "test": "typed command gains sudo prefix",
+      "argv": [
+        "sudo-command-line"
+      ],
+      "expected": "sudo apt-get install package",
+      "actual": "sudo apt-get install package"
+    },
+    {
+      "test": "existing sudo prefix toggles off",
+      "argv": [
+        "sudo-command-line"
+      ],
+      "expected": "ls -l",
+      "actual": "ls -l"
+    },
+    {
+      "test": "leading blank remains when prefix is inserted",
+      "argv": [
+        "sudo-command-line"
+      ],
+      "expected": " sudo ls -l",
+      "actual": " sudo ls -l"
+    },
+    {
+      "test": "isolated shell fixture exits successfully",
+      "argv": [
+        "zsh",
+        "-f",
+        "-c",
+        "<fixture>"
+      ],
+      "expected_exit_status": 0,
+      "actual_exit_status": 0,
+      "stdout": "prefix_buffer=sudo apt-get install package\nprefix_cursor=23\ntoggle_buffer=ls -l\ntoggle_cursor=10\nleading_space_buffer= sudo ls -l\n",
+      "stderr": ""
+    }
+  ],
+  "temporary_directory": "/var/folders/jq/v1ywj4511wqb80nh4ckmy3d00000gn/T/r14-t039-ocwyd525",
+  "temporary_directory_exists_before_cleanup": true,
+  "temporary_directory_exists_after_cleanup": false
+}
