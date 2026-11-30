@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "input": "git status",
+      "buffer_after": "man git status",
+      "man_argv": [
+        [
+          "git-status"
+        ]
+      ],
+      "exit": 0,
+      "stdout": "RESULT:man git status\n",
+      "stderr": "man-command-line:zle:18: widgets can only be called when ZLE is active\n"
+    },
+    {
+      "input": "man zsh",
+      "buffer_after": "man zsh",
+      "man_argv": [],
+      "exit": 0,
+      "stdout": "RESULT:man zsh\n",
+      "stderr": ""
+    }
+  ],
+  "mutant_rejected": {
+    "input": "man zsh",
+    "buffer_after": "man man zsh",
+    "man_argv": [
+      [
+        "man-zsh"
+      ]
+    ],
+    "exit": 0,
+    "stdout": "RESULT:man man zsh\n",
+    "stderr": "man-command-line:zle:18: widgets can only be called when ZLE is active\n"
+  },
+  "python": "3.14.7",
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)"
+}

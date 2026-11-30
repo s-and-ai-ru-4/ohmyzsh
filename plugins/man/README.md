@@ -11,3 +11,7 @@ plugins=(... man)
 | Shortcut                          | Description                                                            |
 |-----------------------------------|------------------------------------------------------------------------|
 | <kbd>Esc</kbd> + man              | add man before the previous command to see the manual for this command |
+
+## Existing `man` commands
+
+The shortcut leaves the command line unchanged when it already starts with `man `. Otherwise, it checks whether a manual page exists for the command and its first argument, then falls back to the command's manual page.
