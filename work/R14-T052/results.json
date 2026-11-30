@@ -1,0 +1,66 @@
+{
+  "tests": [
+    {
+      "name": "pipi_minimum",
+      "expected_argv": [
+        [
+          "install"
+        ]
+      ],
+      "actual_argv": [
+        [
+          "install"
+        ]
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "name": "pipu_optional_argument",
+      "expected_argv": [
+        [
+          "install",
+          "--upgrade",
+          "demo package",
+          "--pre"
+        ]
+      ],
+      "actual_argv": [
+        [
+          "install",
+          "--upgrade",
+          "demo package",
+          "--pre"
+        ]
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "name": "pipun_missing_package_rejected_by_stub",
+      "expected_argv": [
+        [
+          "uninstall"
+        ]
+      ],
+      "actual_argv": [
+        [
+          "uninstall"
+        ]
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    }
+  ],
+  "python": "3.14.7",
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)"
+}
