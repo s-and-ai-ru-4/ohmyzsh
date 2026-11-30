@@ -1,0 +1,41 @@
+{
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+  "python": "3.14.6",
+  "process_exit_status": 0,
+  "stderr": "/Users/subodh/Documents/Codex/2026-11-30/s-ai-open-source-project-your/work/ohmyzsh/plugins/gh/gh.plugin.zsh:15: nice(5) failed: operation not permitted\n",
+  "tests": [
+    {
+      "test": "quoted path and wildcard remain separate literal arguments",
+      "argv": [
+        "gh",
+        "search",
+        "code",
+        "directory with spaces",
+        "*.md"
+      ],
+      "expected": [
+        "search",
+        "code",
+        "directory with spaces",
+        "*.md"
+      ],
+      "actual": [
+        "search",
+        "code",
+        "directory with spaces",
+        "*.md"
+      ]
+    },
+    {
+      "test": "unrelated files remain unchanged",
+      "expected": {
+        "unrelated-one.md": "75c5813c3606b7490bc5f0beab5e28c6b7224d1b5b63bbf987ccb61185280ad5",
+        "unrelated-two.md": "2afa7e0a5bf50f428de3f7d64b343232621a7323d621376a30004f247590341d"
+      },
+      "actual": {
+        "unrelated-one.md": "75c5813c3606b7490bc5f0beab5e28c6b7224d1b5b63bbf987ccb61185280ad5",
+        "unrelated-two.md": "2afa7e0a5bf50f428de3f7d64b343232621a7323d621376a30004f247590341d"
+      }
+    }
+  ]
+}
