@@ -1,0 +1,40 @@
+{
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+  "python": "3.14.6",
+  "process_exit_status": 0,
+  "stderr": "",
+  "tests": [
+    {
+      "test": "agp/agr preserve one literal value",
+      "argv": [
+        "agp"
+      ],
+      "expected": "profile with spaces *",
+      "actual": "profile with spaces *"
+    },
+    {
+      "test": "agp/agr preserve wildcard and spaces",
+      "argv": [
+        "agr"
+      ],
+      "expected": "eu-west-* zone",
+      "actual": "eu-west-* zone"
+    },
+    {
+      "test": "_aws_update_state writes to an optional configured temp path",
+      "argv": [
+        "_aws_update_state"
+      ],
+      "expected": "profile with spaces * eu-west-* zone",
+      "actual": "profile with spaces * eu-west-* zone"
+    },
+    {
+      "test": "_aws_update_state rejects a missing parent directory",
+      "argv": [
+        "_aws_update_state"
+      ],
+      "expected_exit_status": "1",
+      "actual_exit_status": "1"
+    }
+  ]
+}
