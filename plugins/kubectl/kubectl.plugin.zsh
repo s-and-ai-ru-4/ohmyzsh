@@ -4,23 +4,28 @@ fi
 
 # If the completion file doesn't exist yet, we need to autoload it and
 # bind it to `kubectl`. Otherwise, compinit will have already done that.
-if [[ ! -f "$ZSH_CACHE_DIR/completions/_kubectl" ]]; then
+if [[ ! -f "${ZSH_CACHE_DIR:-$ZSH/cache}/completions/_kubectl" ]]; then
   typeset -g -A _comps
   autoload -Uz _kubectl
   _comps[kubectl]=_kubectl
 fi
 
-zmodload -F zsh/files b:zf_mv
 () {
-  local TMPPREFIX="$ZSH_CACHE_DIR/completions/._kubectl"
-  zf_mv -f -- =( kubectl completion zsh 2> /dev/null ) "$ZSH_CACHE_DIR/completions/_kubectl"
+  local cache_dir="${ZSH_CACHE_DIR:-$ZSH/cache}/completions"
+  [[ -d "$cache_dir" ]] || mkdir -p "$cache_dir" 2>/dev/null
+  zmodload -F zsh/files b:zf_mv
+  local TMPPREFIX="$cache_dir/._kubectl"
+  zf_mv -f -- =( kubectl completion zsh 2> /dev/null ) "$cache_dir/_kubectl"
 } &|
 
 # This command is used a LOT both below and in daily life
 alias k=kubectl
 
 # Execute a kubectl command against all namespaces
-alias kca='_kca(){ kubectl "$@" --all-namespaces;  unset -f _kca; }; _kca'
+_kca() {
+  kubectl "$@" --all-namespaces
+}
+alias kca='_kca'
 
 # Apply a YML file
 alias kaf='kubectl apply -f'
@@ -111,7 +116,7 @@ alias krsd='kubectl rollout status deployment'
 alias krrd='kubectl rollout restart deployment'
 
 function kres(){
-  kubectl set env $@ REFRESHED_AT=$(date +%Y%m%d%H%M%S)
+  kubectl set env "$@" REFRESHED_AT=$(date +%Y%m%d%H%M%S)
 }
 
 # Rollout management.

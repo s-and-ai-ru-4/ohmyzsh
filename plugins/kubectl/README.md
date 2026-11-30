@@ -1,12 +1,38 @@
 # Kubectl plugin
 
-This plugin adds completion for the [Kubernetes cluster manager](https://kubernetes.io/docs/reference/kubectl/kubectl/),
-as well as some aliases for common kubectl commands.
+The `kubectl` plugin provides autocompletion and a comprehensive suite of aliases for the [Kubernetes cluster manager](https://kubernetes.io/docs/reference/kubectl/kubectl/).
 
-To use it, add `kubectl` to the plugins array in your zshrc file:
+## Prerequisites
+
+- [`kubectl`](https://kubernetes.io/docs/reference/kubectl/) CLI must be installed and available on your `PATH`.
+- For the optional colorized JSON/YAML output wrappers:
+  - [`jq`](https://stedolan.github.io/jq/) for `kj`
+  - [`fx`](https://github.com/antonmedv/fx) for `kjx`
+  - [`yh`](https://github.com/andreazorzetto/yh) for `ky`
+
+If `kubectl` is not found on your `PATH`, the plugin returns early without registering completions or aliases to preserve shell startup performance and environment cleanliness.
+
+## Usage
+
+To use it, add `kubectl` to the `plugins` array in your `~/.zshrc` file:
 
 ```zsh
 plugins=(... kubectl)
+```
+
+## Testing
+
+An isolated characterization test fixture is provided in `plugins/kubectl/kubectl.test.zsh` and verified by `work/R14-T056/check.py`:
+
+```zsh
+# Verify plugin syntax
+zsh -n plugins/kubectl/kubectl.plugin.zsh
+
+# Run isolated zsh fixture test
+zsh plugins/kubectl/kubectl.test.zsh
+
+# Run complete coursework verification harness
+python3 work/R14-T056/check.py
 ```
 
 ## Aliases
@@ -14,7 +40,7 @@ plugins=(... kubectl)
 | Alias    | Command                                                 | Description                                                                                      |
 | :------- | :------------------------------------------------------ | :----------------------------------------------------------------------------------------------- |
 | k        | `kubectl`                                               | The kubectl command                                                                              |
-| kca      | `kubectl --all-namespaces`                              | The kubectl command targeting all namespaces                                                     |
+| kca      | `_kca` (`kubectl "$@" --all-namespaces`)                | The kubectl command targeting all namespaces                                                     |
 | kaf      | `kubectl apply -f`                                      | Apply a YML file                                                                                 |
 | kapk     | `kubectl apply -k`                                      | Apply a kustomization directory                                                                  |
 | keti     | `kubectl exec -ti`                                      | Drop into an interactive terminal on a container                                                 |
