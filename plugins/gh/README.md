@@ -8,7 +8,7 @@ To use it, add `gh` to the plugins array in your zshrc file:
 plugins=(... gh)
 ```
 
-This plugin does not add any aliases.
+This plugin does not add aliases or command wrappers, so arguments passed to `gh` retain the boundaries chosen by your shell quoting.
 
 ## Cache
 
