@@ -1,0 +1,85 @@
+{
+  "task": "R14-T030",
+  "tests": [
+    {
+      "name": "conda_aliases_valid_invocations",
+      "expected_argv": [
+        [
+          "activate",
+          "ml env"
+        ],
+        [
+          "activate",
+          "base"
+        ],
+        [
+          "env",
+          "create",
+          "-f",
+          "env spec.yml"
+        ]
+      ],
+      "actual_argv": [
+        [
+          "activate",
+          "ml env"
+        ],
+        [
+          "activate",
+          "base"
+        ],
+        [
+          "env",
+          "create",
+          "-f",
+          "env spec.yml"
+        ]
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "name": "conda_cncf_missing_file_rejected",
+      "expected_argv": [
+        [
+          "env",
+          "create",
+          "-f"
+        ]
+      ],
+      "actual_argv": [
+        [
+          "env",
+          "create",
+          "-f"
+        ]
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "stderr": "conda env create: error: argument -f/--file: expected one argument",
+      "pass": true
+    },
+    {
+      "name": "conda_cnab_mutant_rejected",
+      "expected_real_argv": [
+        [
+          "activate",
+          "base"
+        ]
+      ],
+      "mutant_actual_argv": [
+        [
+          "activate"
+        ]
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "mutant_rejected": true,
+      "pass": true
+    }
+  ],
+  "python": "3.9.6",
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)"
+}
