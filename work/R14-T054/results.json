@@ -1,0 +1,58 @@
+{
+  "check": "quoted_path_and_wildcard",
+  "result": {
+    "expected_argv": [
+      [
+        "find",
+        ".",
+        "-name",
+        "*.py"
+      ],
+      [
+        "grep",
+        "-nr",
+        "--include=*.py",
+        "needle",
+        "folder with spaces/*.py"
+      ],
+      [
+        "python3",
+        "-m",
+        "http.server",
+        "0",
+        "--directory",
+        "folder with spaces"
+      ]
+    ],
+    "actual_argv": [
+      [
+        "find",
+        ".",
+        "-name",
+        "*.py"
+      ],
+      [
+        "grep",
+        "-nr",
+        "--include=*.py",
+        "needle",
+        "folder with spaces/*.py"
+      ],
+      [
+        "python3",
+        "-m",
+        "http.server",
+        "0",
+        "--directory",
+        "folder with spaces"
+      ]
+    ],
+    "exit": 0,
+    "cwd": "/var/folders/6p/mty7mk5d2qbct0dt8m7640600000gn/T/python-quoting-n1jzjaq0/cwd with spaces",
+    "unrelated_after": "must remain unchanged",
+    "stdout": "",
+    "stderr": ""
+  },
+  "python": "3.14.7",
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)"
+}
