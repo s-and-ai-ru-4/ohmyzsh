@@ -1,0 +1,17 @@
+task=R14-T034
+zsh 5.9 (x86_64-ubuntu-linux-gnu)
+Python 3.14.4
+case=quoted-space-wildcard-and-default
+actual_exit_status=0
+expected_args='argc:1\narg:https://nodejs.org/docs/v22.1.0/api/guides/my api *.html\nargc:1\narg:https://nodejs.org/docs/v22.1.0/api/all.html\n'
+actual_args='argc:1\narg:https://nodejs.org/docs/v22.1.0/api/guides/my api *.html\nargc:1\narg:https://nodejs.org/docs/v22.1.0/api/all.html\n'
+actual_stderr=''
+state_before='unrelated fixture must remain unchanged\n'
+state_after_success='unrelated fixture must remain unchanged\n'
+case=node-version-command-failure
+actual_exit_status=37
+actual_stdout=''
+actual_stderr=''
+open_command_invoked=False
+state_after_failure='unrelated fixture must remain unchanged\n'
+PASS: quoted URL arguments, default section, node failure propagation and state isolation
