@@ -173,3 +173,26 @@ Default: `no`
 | `lsdl` | `eza -dl`         | List specified files with directories as entries, in a long list           |
 | `lS`   | `eza -l -ssize`   | List files as a long list, sorted by size                                  |
 | `lT`   | `eza -l -snewest` | List files as a long list, sorted by date (newest last)                    |
+
+## Troubleshooting: plugin reports that eza is missing
+
+The plugin checks for the `eza` executable when it is loaded. If it is not found,
+loading stops with exit status 1 and this diagnostic:
+
+```text
+zsh eza plugin: eza not found in PATH. Install eza and ensure its executable directory is on PATH before loading this plugin.
+```
+
+Install eza using the instructions for your operating system from
+[the eza project](https://github.com/eza-community/eza), then ensure the directory
+containing the `eza` executable is included in `PATH` before Oh My Zsh loads
+the plugin. Verify discovery with:
+
+```zsh
+command -v eza
+eza --version
+```
+
+If `command -v eza` prints no path, correct `PATH` or the installation before
+reloading the shell. The plugin cannot create the executable or repair a missing
+installation automatically.

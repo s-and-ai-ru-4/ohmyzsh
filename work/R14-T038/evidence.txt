@@ -1,0 +1,15 @@
+task=R14-T038
+zsh 5.9 (x86_64-ubuntu-linux-gnu)
+Python 3.14.4
+case=missing-eza
+actual_exit_status=0
+actual_stdout='source-status:1\n'
+actual_stderr='zsh eza plugin: eza not found in PATH. Install eza and ensure its executable directory is on PATH before loading this plugin.\n'
+case=corrected-PATH-and-alias
+actual_exit_status=0
+actual_stdout='alias-value:eza -la\n'
+actual_eza_argv=['-la']
+actual_stderr=''
+state_before='must remain unchanged\n'
+state_after='must remain unchanged\n'
+PASS: actionable missing-eza failure, corrected PATH success and state isolation

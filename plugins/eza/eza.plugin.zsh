@@ -1,5 +1,5 @@
 if ! (( $+commands[eza] )); then
-  print "zsh eza plugin: eza not found. Please install eza before using this plugin." >&2
+  print "zsh eza plugin: eza not found in PATH. Install eza and ensure its executable directory is on PATH before loading this plugin." >&2
   return 1
 fi
 
@@ -8,7 +8,7 @@ typeset -a _EZA_TAIL
 
 function _configure_eza() {
   local _val
-  # Get the head flags
+  # Get the head flags.
   zstyle -s ':omz:plugins:eza' 'show-group' _val
   case "${_val:l}" in
     yes)
@@ -39,7 +39,7 @@ function _configure_eza() {
       _EZA_HEAD+=("B")
       ;;
   esac
-  # Get the tail long-options
+  # Get the tail long-options.
   if zstyle -t ':omz:plugins:eza' 'dirs-first'; then
     _EZA_TAIL+=("--group-directories-first")
   fi
@@ -62,7 +62,7 @@ function _configure_eza() {
     _EZA_TAIL+=("--time-style='$_val'")
   fi
   if zstyle -t ':omz:plugins:eza' 'hyperlink'; then
-    # eza >= 0.23 needs an explicit WHEN value
+    # eza >= 0.23 needs an explicit WHEN value.
     if command eza --hyperlink=auto --version &>/dev/null; then
       _EZA_TAIL+=("--hyperlink=auto")
     else
