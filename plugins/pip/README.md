@@ -34,3 +34,7 @@ the next time you autocomplete `pip install`.
 | pipir    | `pip install -r requirements.txt`                                                 | Install packages from `requirements.txt` file |
 | pipupall | `pip list --outdated \| awk 'NR > 2 { print $1 }' \| xargs pip install --upgrade` | Update all installed packages                 |
 | pipunall | `pip list --format freeze \| cut -d= -f1 \| xargs pip uninstall`                  | Uninstall all installed packages              |
+
+## Argument handling
+
+The `pipi`, `pipu`, and `pipun` aliases pass their remaining arguments to pip as separate arguments. `pipun` is an alias for `pip uninstall`; provide the package name and any desired options yourself.
