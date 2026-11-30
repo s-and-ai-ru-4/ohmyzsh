@@ -50,3 +50,6 @@ Set whether to disable key bindings (CTRL-T, CTRL-R, ALT-C):
 ```zsh
 DISABLE_FZF_KEY_BINDINGS="true"
 ```
+## Setup resolution and argument boundaries
+
+The plugin tries `fzf_setup_using_fzf` first (requiring `fzf --version` >= `0.48.0` and evaluating `fzf --zsh`), then falls back through distribution helpers such as `fzf_setup_using_debian` (which requires `apt`/`apt-get` and valid Debian or Termux `PREFIX` paths) and `fzf_setup_using_base_dir` (which honors `FZF_BASE`, `DISABLE_FZF_AUTO_COMPLETION`, and `DISABLE_FZF_KEY_BINDINGS`).
