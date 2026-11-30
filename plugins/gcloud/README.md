@@ -22,3 +22,21 @@ as the base for your SDK if it finds it set already.
 `CLOUDSDK_PYTHON` environment variable at the end of your `.zshrc`. This is
 used by the SDK to call a compatible interpreter when you run one of the
 SDK commands.
+
+## Prerequisites
+
+- `zsh` — required (this is a zsh plugin)
+- Google Cloud SDK installed locally or in standard system paths (optional at startup, auto-detected if present)
+
+## Testing
+
+An isolated regression test suite is included at `plugins/gcloud/gcloud.test.zsh`.
+It protects load-bearing conditions against mutations (such as inverting directory checks or bypassing SDK existence guards):
+
+```zsh
+# Syntax check
+zsh -n plugins/gcloud/gcloud.plugin.zsh
+
+# Run fixture regression tests
+zsh plugins/gcloud/gcloud.test.zsh
+```

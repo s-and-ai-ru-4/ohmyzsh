@@ -3,6 +3,7 @@
 # Author: Ian Chesal (github.com/ianchesal)         #
 #####################################################
 
+# Only attempt auto-discovery if CLOUDSDK_HOME is not already set
 if [[ -z "${CLOUDSDK_HOME}" ]]; then
   search_locations=(
     "$HOME/google-cloud-sdk"
@@ -22,6 +23,7 @@ if [[ -z "${CLOUDSDK_HOME}" ]]; then
     "$HOME/.asdf/installs/gcloud/*/"
   )
 
+  # Validate that candidate location is an existing directory before selection
   for gcloud_sdk_location in $search_locations; do
     if [[ -d "${gcloud_sdk_location}" ]]; then
       CLOUDSDK_HOME="${gcloud_sdk_location}"
@@ -31,8 +33,9 @@ if [[ -z "${CLOUDSDK_HOME}" ]]; then
   unset search_locations gcloud_sdk_location
 fi
 
+# Only proceed with sourcing includes if CLOUDSDK_HOME was resolved
 if (( ${+CLOUDSDK_HOME} )); then
-  # Source path file
+  # Source path file if present
   if [[ -f "${CLOUDSDK_HOME}/path.zsh.inc" ]]; then
     source "${CLOUDSDK_HOME}/path.zsh.inc"
   fi

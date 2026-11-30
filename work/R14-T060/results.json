@@ -1,0 +1,61 @@
+{
+  "task": "R14-T060",
+  "plugin": "gcloud",
+  "timestamp": "2026-11-30T12:33:11.878869+00:00",
+  "total": 8,
+  "passed": 8,
+  "categories_passed": [
+    "edge",
+    "success"
+  ],
+  "results": [
+    {
+      "name": "native_syntax_gcloud_plugin",
+      "category": "success",
+      "passed": true,
+      "detail": "zsh -n exit=0"
+    },
+    {
+      "name": "native_syntax_gcloud_fixture",
+      "category": "success",
+      "passed": true,
+      "detail": "zsh -n exit=0"
+    },
+    {
+      "name": "zsh_fixture_suite",
+      "category": "success",
+      "passed": true,
+      "detail": "ALL GCLOUD FIXTURE TESTS PASSED"
+    },
+    {
+      "name": "condition_z_unset_guard",
+      "category": "success",
+      "passed": true,
+      "detail": "SDK=/var/folders/lb/5yn64g152bq8t452gf5p_v980000gn/T/omz-gcloud-chk-cinsvwah/google-cloud-sdk, LOADED=1"
+    },
+    {
+      "name": "condition_d_directory_guard",
+      "category": "edge",
+      "passed": true,
+      "detail": "SDK=UNSET (regular file rejected by -d check)"
+    },
+    {
+      "name": "condition_plus_guard_sdk_absent",
+      "category": "edge",
+      "passed": true,
+      "detail": "RC=0, SDK=UNSET, stderr_empty=True"
+    },
+    {
+      "name": "mutant_rejection_verification",
+      "category": "edge",
+      "passed": true,
+      "detail": "original='SDK=[UNSET]', mutant='SDK=[/var/folders/lb/5yn64g152bq8t452gf5p_v980000gn/T/omz-gcloud-chk-419be6p2/google-cloud-sdk]' (mutant differentiated and rejected)"
+    },
+    {
+      "name": "user_config_isolation",
+      "category": "edge",
+      "passed": true,
+      "detail": "zshrc_unchanged=True, sentinel_intact=True"
+    }
+  ]
+}
