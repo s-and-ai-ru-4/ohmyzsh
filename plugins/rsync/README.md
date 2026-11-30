@@ -24,3 +24,6 @@ Explanation of Flags:
  - -h: Output numbers in human-readable format (e.g., 1K, 234M).
  - --remove-source-files: Deletes source files after they are copied (used in rsync-move).
  - --delete: Deletes files in the destination that are not present in the source (used in rsync-synchronize).
+## Troubleshooting
+
+When `rsync-copy`, `rsync-move`, or `rsync-update` fails with exit status `23` (`No such file or directory`), verify that the source path exists and that paths containing spaces are properly quoted before retrying. Because `rsync-move` passes `--remove-source-files`, confirm the source and destination paths before running it.
