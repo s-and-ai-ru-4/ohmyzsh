@@ -28,3 +28,6 @@ The plugin uses a custom launcher (which we'll call here `$EMACS_LAUNCHER`) that
 | eframe | `emacsclient --alternate-editor="" --create-frame` | Create new X frame                                             |
 | efile  | -                                                  | Print the path to the file open in the current buffer          |
 | ecd    | -                                                  | Print the directory of the file open in the current buffer |
+## Environment state and requirements
+
+Loading the plugin requires `emacsclient` version 24 or newer. When the version check passes, the plugin exports `EMACS_PLUGIN_LAUNCHER`, sets `EDITOR` only if it is unset, and defines the `emacs`, `te`, and `eeval` aliases while leaving unrelated shell variables unchanged. If `emacsclient` is older than 24, the plugin exits early without modifying shell state.
