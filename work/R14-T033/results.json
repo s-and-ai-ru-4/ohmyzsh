@@ -1,0 +1,106 @@
+{
+  "task": "R14-T033",
+  "tests": [
+    {
+      "name": "emacs_state_transition_success",
+      "expected_argv": [
+        [
+          "--version"
+        ]
+      ],
+      "actual_argv": [
+        [
+          "--version"
+        ]
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "state": {
+        "before_editor": "",
+        "before_launcher": "",
+        "before_unrelated": "keep-me",
+        "after_editor": "/private/tmp/vikas-ohmyzsh/plugins/emacs/emacsclient.sh",
+        "after_launcher": "/private/tmp/vikas-ohmyzsh/plugins/emacs/emacsclient.sh",
+        "after_unrelated": "keep-me",
+        "alias_emacs": "/private/tmp/vikas-ohmyzsh/plugins/emacs/emacsclient.sh --no-wait",
+        "alias_te": "/private/tmp/vikas-ohmyzsh/plugins/emacs/emacsclient.sh -nw",
+        "alias_eeval": "/private/tmp/vikas-ohmyzsh/plugins/emacs/emacsclient.sh --eval"
+      },
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "name": "emacs_preserves_existing_editor",
+      "expected_argv": [
+        [
+          "--version"
+        ]
+      ],
+      "actual_argv": [
+        [
+          "--version"
+        ]
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "state": {
+        "after_editor": "/usr/bin/vi",
+        "after_unrelated": "keep-me",
+        "alias_te": "/private/tmp/vikas-ohmyzsh/plugins/emacs/emacsclient.sh -nw"
+      },
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "name": "emacs_below_v24_skips_state_change",
+      "expected_argv": [
+        [
+          "--version"
+        ]
+      ],
+      "actual_argv": [
+        [
+          "--version"
+        ]
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "state": {
+        "after_editor": "",
+        "after_launcher": "",
+        "alias_emacs": "",
+        "after_unrelated": "keep-me"
+      },
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "name": "emacs_efile_empty_buffer_fails",
+      "expected_argv": [
+        [
+          "--version"
+        ],
+        [
+          "--eval",
+          "(buffer-file-name (window-buffer))"
+        ]
+      ],
+      "actual_argv": [
+        [
+          "--version"
+        ],
+        [
+          "--eval",
+          "(buffer-file-name (window-buffer))"
+        ]
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "state": {},
+      "stderr": "Can't deduce current buffer filename.",
+      "pass": true
+    }
+  ],
+  "python": "3.9.6",
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)"
+}
