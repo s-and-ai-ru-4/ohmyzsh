@@ -1,0 +1,72 @@
+{
+  "task": "R14-T032",
+  "tests": [
+    {
+      "name": "fzf_setup_using_fzf_minimum",
+      "expected_argv": [
+        [
+          "--version"
+        ],
+        [
+          "--zsh"
+        ]
+      ],
+      "actual_argv": [
+        [
+          "--version"
+        ],
+        [
+          "--zsh"
+        ]
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "expected_state": {
+        "FZF_ZSH_INIT": "1"
+      },
+      "actual_state": {
+        "FZF_ZSH_INIT": "1"
+      },
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "name": "fzf_setup_using_base_dir_optional_disable_completion",
+      "expected_argv": [
+        [
+          "--version"
+        ]
+      ],
+      "actual_argv": [
+        [
+          "--version"
+        ]
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "expected_state": {
+        "FZF_COMP_LOADED": "",
+        "FZF_KB_LOADED": "1"
+      },
+      "actual_state": {
+        "FZF_COMP_LOADED": "",
+        "FZF_KB_LOADED": "1"
+      },
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "name": "fzf_setup_using_debian_missing_binary_fails",
+      "expected_argv": [],
+      "actual_argv": [],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "expected_state": null,
+      "actual_state": {},
+      "stderr": "",
+      "pass": true
+    }
+  ],
+  "python": "3.9.6",
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)"
+}
