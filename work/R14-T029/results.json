@@ -1,0 +1,55 @@
+{
+  "task": "R14-T029",
+  "tests": [
+    {
+      "name": "ssh_agent_isolated_start_and_add_identities",
+      "actual_argv": [
+        [
+          "ssh-agent",
+          "-s",
+          "-t",
+          "4h"
+        ],
+        [
+          "ssh-add",
+          "-l"
+        ],
+        [
+          "ssh-keygen",
+          "-lf",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/ssh-agent-check-trldsg0f/home/.ssh/id_ed25519"
+        ],
+        [
+          "ssh-add",
+          "-q",
+          "/var/folders/mv/gh3b1n_s0mg1tb9yk_lzn1f00000gn/T/ssh-agent-check-trldsg0f/home/.ssh/id_ed25519"
+        ]
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "CLEANED=yes",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "name": "ssh_agent_missing_ssh_dir_reports_error",
+      "actual_argv": [],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "[oh-my-zsh] ssh-agent plugin requires ~/.ssh directory",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "name": "ssh_agent_is_agent_running_unset_socket_fails",
+      "actual_argv": [],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "stdout": "",
+      "stderr": "",
+      "pass": true
+    }
+  ],
+  "python": "3.9.6",
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)"
+}
